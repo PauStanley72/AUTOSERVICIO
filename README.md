@@ -130,6 +130,8 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now autoservicio
 
 ```
+## La interfaz queda expuesta en http://3.15.225.254:8501/.
+
 ## Equipo Pumas10
 
 | Integrante | Rol y Responsabilidades | Contacto                                                                                                                |
