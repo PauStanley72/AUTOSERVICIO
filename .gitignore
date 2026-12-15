@@ -6,3 +6,5 @@ __pycache__/
 .venv/
 venv/
 .idea/
+tienda_autoservicio.db
+.tellstrip_cache/

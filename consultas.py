@@ -1,14 +1,18 @@
+from decimal import Decimal
 import pandas as pd
 import streamlit as st
 from conexion import conectar
 
 def _ejecutar_query(conn, sql: str) -> pd.DataFrame:
-    """Ejecuta una consulta SQL de forma segura usando cursor estándar y devuelve un DataFrame."""
+    """Ejecuta una consulta SQL de forma segura y normaliza tipos Decimal de MySQL a float."""
     cursor = conn.cursor()
     try:
         cursor.execute(sql)
         columnas = [desc[0] for desc in cursor.description]
-        filas = cursor.fetchall()
+        filas = [
+            tuple(float(val) if isinstance(val, Decimal) else val for val in fila)
+            for fila in cursor.fetchall()
+        ]
         return pd.DataFrame(filas, columns=columnas)
     finally:
         cursor.close()
