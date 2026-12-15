@@ -130,8 +130,9 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now autoservicio
 
 ```
-# Equipo Pumas10
-  | Integrante               | Rol y Responsabilidades                                                    | Contacto                          |
-|:-------------------------|:---------------------------------------------------------------------------|:----------------------------------|
- | Luis Enrique Solís Rocha | Ingeniería de Datos, Infraestructura AWS (RDS/EC2) y Desarrollo Backend/BI | luisenriquesolisrocha02@gmail.com |
-                     | Paulina Horta Tamayo     | Diseño de Base de Datos Relacional, Modelado de Negocio y Documentación    | paulinatamayo08@aragon.unam.mx    |   
+## Equipo Pumas10
+
+| Integrante | Rol y Responsabilidades | Contacto                                                                                                                |
+| :--- | :--- |:------------------------------------------------------------------------------------------------------------------------|
+| **Luis Enrique Solís Rocha** | Ingeniería de Datos, Infraestructura AWS (RDS/EC2) y Desarrollo Backend/BI | [luisenriquesolisrocha02@gmail.com](mailto:luisenriquesolisrocha02@gmail.com)  [GitHub](https://github.com/LESRLUEN)                                         |
+| **Paulina Horta Tamayo** | Diseño de Base de Datos Relacional, Modelado de Negocio y Documentación | [paulinatamayo08@aragon.unam.mx](mailto:paulinatamayo08@aragon.unam.mx) [GitHub](https://github.com/PauStanley72) |
