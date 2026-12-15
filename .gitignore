@@ -1,4 +1,10 @@
 .env
-.venv/
+*.db
+*.sqlite
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
+.idea/
+tienda_autoservicio.db
+.tellstrip_cache/

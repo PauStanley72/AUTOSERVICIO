@@ -1,32 +1,35 @@
+import sqlite3
 import mysql.connector
 from mysql.connector import Error
 from dotenv import load_dotenv
 from pathlib import Path
 import os
 
-# Obtener la ruta del proyecto
 ruta = Path(__file__).resolve().parent
-
-# Cargar las variables del archivo .env
 load_dotenv(ruta / ".env")
 
-# Función para conectar con Amazon RDS
 def conectar():
+    host = os.getenv("DB_HOST", "sqlite")
+
+    if host == "sqlite":
+        db_path = ruta / "tienda_autoservicio.db"
+        return sqlite3.connect(db_path)
+
     try:
-        conexion = mysql.connector.connect(
-            host=os.getenv("DB_HOST"),
-            port=int(os.getenv("DB_PORT", "3306")),
-            user=os.getenv("DB_USER"),
-            password=os.getenv("DB_PASSWORD"),
-            database=os.getenv("DB_NAME"),
-            ssl_ca=str(ruta / "global-bundle.pem"),
-            ssl_verify_cert=True,
-            ssl_verify_identity=True,
-            connection_timeout=10
-        )
+        config = {
+            "host": host,
+            "port": int(os.getenv("DB_PORT", "3306")),
+            "user": os.getenv("DB_USER"),
+            "password": os.getenv("DB_PASSWORD"),
+            "database": os.getenv("DB_NAME", "tienda_autoservicio"),
+            "connection_timeout": 10
+        }
+        if "amazonaws.com" in host:
+            config["ssl_ca"] = str(ruta / "global-bundle.pem")
+            config["ssl_verify_cert"] = True
+            config["ssl_verify_identity"] = True
 
-        return conexion
-
+        return mysql.connector.connect(**config)
     except Error as error:
         print("Error de conexión:", error)
         return None
